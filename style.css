@@ -1,0 +1,114 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #f5f3ef;
+  cursor: none; /* hide default cursor — the head IS the cursor */
+  font-family: Georgia, serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Multiply blend on all pieces */
+#bones-layer, #head-layer {
+  mix-blend-mode: multiply;
+}
+
+#draw-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#title {
+  position: fixed;
+  top: 24px; left: 32px;
+  z-index: 10;
+  color: #1ca06a;
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+#instructions {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  color: #1ca06a;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-style: italic;
+  opacity: 0.4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Controls bar — top right */
+#controls {
+  position: fixed;
+  top: 20px; right: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#controls label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: #1ca06a;
+  opacity: 0.6;
+}
+
+#controls input[type="color"] {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(28,160,106,0.3);
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  outline: none;
+}
+
+#controls input[type="range"] {
+  width: 80px;
+  accent-color: #1ca06a;
+  cursor: pointer;
+}
+
+#opacity-val {
+  font-size: 11px;
+  color: #1ca06a;
+  opacity: 0.6;
+  font-style: italic;
+  min-width: 32px;
+}
+
+#clear-btn {
+  background: none;
+  border: 1px solid rgba(28,160,106,0.4);
+  color: #1ca06a;
+  font-style: italic;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  padding: 5px 16px;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+#clear-btn:hover { opacity: 1; }
