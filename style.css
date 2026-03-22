@@ -1,24 +1,27 @@
+/* Fonts loaded via <link> in index.html */
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   width: 100%; height: 100%;
   overflow: hidden;
-  background: #f5f3ef;
-  cursor: none; /* hide default cursor — the head IS the cursor */
-  font-family: Georgia, serif;
+  background: #ffffff;
+  cursor: none;
+  font-family: 'Slabo 13px', serif;
 }
 
-#stage {
+/* ── Video background ─────────────────────────────────── */
+#bg-video {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
 }
 
-/* Multiply blend on all pieces */
-#bones-layer, #head-layer {
-  mix-blend-mode: multiply;
-}
-
+/* ── Drawing canvas ───────────────────────────────────── */
 #draw-canvas {
   position: fixed;
   inset: 0;
@@ -26,89 +29,118 @@ html, body {
   pointer-events: none;
 }
 
+/* ── SVG stage ────────────────────────────────────────── */
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+}
+
+#bones-layer, #head-layer {
+  mix-blend-mode: multiply;
+  transition: mix-blend-mode 0.3s;
+}
+
+/* ── Top left: title ──────────────────────────────────── */
+#top-left {
+  position: fixed;
+  top: 28px; left: 36px;
+  z-index: 10;
+}
+
 #title {
-  position: fixed;
-  top: 24px; left: 32px;
-  z-index: 10;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0px;
+  line-height: 1.2;
   color: #1ca06a;
-  font-size: 18px;
-  font-style: italic;
-  letter-spacing: 0.12em;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-#instructions {
-  position: fixed;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  color: #1ca06a;
-  font-size: 11px;
-  letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-style: italic;
-  opacity: 0.4;
-  pointer-events: none;
-  white-space: nowrap;
 }
 
-/* Controls bar — top right */
-#controls {
+/* ── Top right: clear ─────────────────────────────────── */
+#top-right {
   position: fixed;
-  top: 20px; right: 24px;
+  top: 28px; right: 36px;
   z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-#controls label {
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  font-style: italic;
-  color: #1ca06a;
-  opacity: 0.6;
-}
-
-#controls input[type="color"] {
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgba(28,160,106,0.3);
-  border-radius: 50%;
-  padding: 0;
-  cursor: pointer;
-  background: none;
-  outline: none;
-}
-
-#controls input[type="range"] {
-  width: 80px;
-  accent-color: #1ca06a;
-  cursor: pointer;
-}
-
-#opacity-val {
-  font-size: 11px;
-  color: #1ca06a;
-  opacity: 0.6;
-  font-style: italic;
-  min-width: 32px;
 }
 
 #clear-btn {
   background: none;
-  border: 1px solid rgba(28,160,106,0.4);
-  color: #1ca06a;
-  font-style: italic;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  padding: 5px 16px;
+  border: none;
+  font-family: 'Slabo 13px', serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color:  #7cb0c8;
   cursor: pointer;
-  opacity: 0.55;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.75;
   transition: opacity 0.2s;
+  padding: 0;
 }
 #clear-btn:hover { opacity: 1; }
+#clear-btn .dot { font-size: 10px; }
+
+/* ── Hint: "Click to drag and draw" ──────────────────── */
+#hint {
+  position: fixed;
+  top: 160px; right: 75px;
+  z-index: 10;
+  font-size: 13px;
+  color: #7cb0c8;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-align: left;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+/* ── Nav: DRAW / WATCH ────────────────────────────────── */
+#nav {
+  position: fixed;
+  bottom: 500px;
+  color: #7cb0c8;
+  left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 36px;
+  pointer-events: none;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-family: 'Slabo 13px', serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #c7e769;
+  cursor: pointer;
+  pointer-events: all;
+  transition: color 0.25s, opacity 0.25s;
+  opacity: 0.5;
+  padding: 0;
+}
+.nav-btn.active {
+  color: #7cb0c8;
+  opacity: 1;
+}
+.nav-btn:hover { opacity: 0.85; }
+
+/* ── Body copy ────────────────────────────────────────── */
+#body-copy {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 500px;
+  font-size: 16px;
+  color: #7cb0c8;
+  line-height: 1.65;
+  text-align: left;
+  pointer-events: none;
+}
