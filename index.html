@@ -12,21 +12,24 @@
 <body>
 
 <!-- Video background — hidden until WATCH mode -->
-<video id="bg-video" src="Videos/MainComp_1.mp4" loop muted playsinline></video>
+<video id="bg-video" src="Videos/blue_dots.mp4" loop muted playsinline></video>
 
 <!-- Drawing canvas -->
 <canvas id="draw-canvas"></canvas>
 
 <!-- UI Chrome -->
 <div id="top-left">
-  <div id="title">RISD<br>VIS-A-THON<br>2026</div>
+  <div id="title">RISD VIS-A-THON 2026</div>
 </div>
+
+<div id="display-title">heron strike</div>
 
 <div id="top-right">
   <button id="clear-btn"><span class="dot">●</span> Clear</button>
 </div>
 
-<div id="hint" id="hint">Click to drag<br>and draw</div>
+<!-- ── HINT POSITION: adjust hint-x / hint-y in style.css ── -->
+<div id="hint">Click to drag<br>and draw</div>
 
 <nav id="nav">
   <button id="draw-btn" class="nav-btn active">DRAW</button>
@@ -42,59 +45,32 @@
 <!-- Main SVG stage -->
 <svg id="stage" xmlns="http://www.w3.org/2000/svg">
   <defs>
-
-    <!-- ── BODY BONE  (dots1.svg  100.507 × 74.571)
-         JA entry hole centre: (20.630, 29.199)
-         JB exit  hole centre: (80.274, 45.369)
-         Natural dist: 61.797 units ── -->
     <symbol id="bone-shape" viewBox="0 0 100.507 74.571">
       <path id="bone-path" fill="currentColor" d="M63.685,15.223c1.038-3.83-1.231-7.777-5.061-8.816s-7.775,1.224-8.814,5.054c-.423,1.559-.301,3.13.253,4.518l-11.589-3.142c1.179-.918,2.078-2.213,2.501-3.772,1.038-3.83-1.224-7.775-5.054-8.814s-7.775,1.224-8.814,5.054c-.423,1.559-.301,3.13.253,4.518l-1.454-.394c-5.473-1.484-11.029-.611-15.587,2.002S2.203,18.401.721,23.867c-2.967,10.946,3.498,22.221,14.444,25.188l1.356.368c-1.111.914-1.963,2.177-2.369,3.672-1.038,3.83,1.224,7.775,5.054,8.814s7.775-1.224,8.814-5.054c.406-1.496.307-3.016-.19-4.366l11.4,3.091c-1.118.913-1.97,2.175-2.376,3.67-1.038,3.83,1.231,7.777,5.054,8.814s7.782-1.222,8.821-5.052c.406-1.496.307-3.016-.197-4.368l11.771,3.191c-1.118.913-1.97,2.175-2.376,3.67-1.038,3.83,1.224,7.775,5.054,8.814,3.83,1.038,7.775-1.224,8.814-5.054.406-1.496.307-3.016-.197-4.368l1,.271c5.473,1.484,11.029.612,15.587-2.002s8.117-6.969,9.601-12.442c2.966-10.939-3.5-22.214-14.446-25.181l-1.09-.296c1.179-.918,2.078-2.213,2.501-3.772,1.038-3.83-1.224-7.775-5.054-8.814s-7.775,1.224-8.814,5.054c-.423,1.559-.301,3.13.253,4.518l-11.953-3.24c1.179-.918,2.078-2.213,2.501-3.772ZM53.277,12.401c.519-1.915,2.499-3.044,4.407-2.527s3.053,2.493,2.534,4.409-2.499,3.044-4.414,2.525-3.046-2.492-2.527-4.407ZM30.575,6.246c.519-1.915,2.492-3.046,4.407-2.527s3.046,2.492,2.527,4.407-2.492,3.046-4.407,2.527-3.046-2.492-2.527-4.407ZM24.553,55.915c-.519,1.915-2.492,3.046-4.407,2.527s-3.046-2.492-2.527-4.407c.519-1.915,2.492-3.046,4.407-2.527s3.046,2.492,2.527,4.407ZM47.262,62.072c-.519,1.915-2.499,3.044-4.414,2.525s-3.046-2.492-2.527-4.407,2.499-3.044,4.407-2.527,3.053,2.493,2.534,4.409ZM70.329,68.325c-.519,1.915-2.492,3.046-4.407,2.527s-3.046-2.492-2.527-4.407,2.492-3.046,4.407-2.527,3.046,2.492,2.527,4.407ZM86.216,46.978c-.891,3.285-4.269,5.228-7.554,4.338s-5.219-4.274-4.329-7.559,4.267-5.221,7.552-4.331,5.219,4.274,4.331,7.552ZM26.572,30.808c-.891,3.285-4.269,5.228-7.554,4.338s-5.219-4.274-4.329-7.559,4.267-5.221,7.552-4.331,5.219,4.274,4.331,7.552ZM76.351,18.656c.519-1.915,2.492-3.046,4.407-2.527s3.046,2.492,2.527,4.407-2.492,3.046-4.407,2.527-3.046-2.492-2.527-4.407Z"/>
     </symbol>
-
-    <!-- ── HEAD  (head.svg  383.846 × 97.92)
-         JA neck centre: (20.528, 44.334)  ← THIS pins to cursor / joints[0]
-         JB beak centre: (156.237, 40.658) ← direction the head points
-         Natural dist: 135.758 units ── -->
     <symbol id="head-shape" viewBox="0 0 383.846 97.92">
       <path id="head-path" fill="currentColor" d="M382.32,65.588l-190.286-30.093c-1.607-.254-3.105-.95-4.354-1.993-12.82-10.707-34.534-19.643-59.39-21.283-6.392-.422-12.622-.412-18.591-.015,1.167-1.183,1.935-2.771,2.053-4.559.261-3.953-2.732-7.368-6.685-7.629s-7.368,2.732-7.629,6.685c-.175,2.65,1.117,5.053,3.176,6.431-2.688.373-5.306.828-7.842,1.36.478-.882.784-1.874.855-2.94.261-3.953-2.732-7.368-6.685-7.629s-7.368,2.732-7.629,6.685c-.18,2.726,1.189,5.196,3.352,6.552-2.111.681-4.142,1.421-6.082,2.22.023-.167.048-.333.059-.503.261-3.953-2.732-7.368-6.685-7.629s-7.368,2.732-7.629,6.685c-.193,2.929,1.402,5.559,3.849,6.833-.609.396-1.201.799-1.777,1.21l-11.592-.764c.98-1.138,1.618-2.585,1.724-4.199.261-3.953-2.732-7.368-6.685-7.629s-7.368,2.732-7.629,6.685c-.106,1.613.336,3.132,1.158,4.389l-19.533-1.288C10.549,22.425.79,30.976.045,42.269h0c-.745,11.293,7.807,21.052,19.1,21.797l19.436,1.282c-.92,1.118-1.516,2.52-1.618,4.075-.261,3.953,2.732,7.368,6.685,7.629s7.368-2.732,7.629-6.685c.103-1.555-.304-3.023-1.069-4.252l11.495.758c.447.418.907.833,1.381,1.243-2.821.814-4.967,3.315-5.172,6.413-.261,3.953,2.732,7.368,6.685,7.629s7.368-2.732,7.629-6.685c.019-.292.015-.58,0-.865,1.913,1.128,3.936,2.207,6.062,3.23-2.484.994-4.313,3.336-4.5,6.183-.261,3.953,2.732,7.368,6.685,7.629s7.368-2.732,7.629-6.685c.076-1.156-.132-2.262-.555-3.261,2.529.912,5.157,1.754,7.875,2.517-2.32,1.062-3.998,3.329-4.178,6.053-.261,3.953,2.732,7.368,6.685,7.629s7.368-2.732,7.629-6.685c.121-1.841-.47-3.561-1.528-4.905,6.095,1.261,12.53,2.146,19.204,2.586,26.178,1.726,49.646-3.777,63.533-13.506.403-.282.872-.443,1.364-.454,13.058-.294,193.95-5.735,193.95-5.735,2.204-.067,2.416-3.26.24-3.619ZM104.831,3.594c1.976.13,3.473,1.838,3.342,3.814-.13,1.976-1.838,3.473-3.814,3.342s-3.473-1.838-3.342-3.814,1.838-3.473,3.814-3.342ZM86.705,7.501c1.976.13,3.473,1.838,3.342,3.814s-1.838,3.473-3.814,3.342-3.473-1.838-3.342-3.814c.13-1.976,1.838-3.473,3.814-3.342ZM69.721,14.826c1.976.13,3.473,1.838,3.342,3.814s-1.838,3.473-3.814,3.342-3.473-1.838-3.342-3.814,1.838-3.473,3.814-3.342ZM47.611,16.962c1.976.13,3.473,1.838,3.342,3.814s-1.838,3.473-3.814,3.342-3.473-1.838-3.342-3.814,1.838-3.473,3.814-3.342ZM43.884,73.474c-1.976-.13-3.473-1.838-3.342-3.814s1.838-3.473,3.814-3.342,3.473,1.838,3.342,3.814-1.838,3.473-3.814,3.342ZM64.833,78.58c-1.976-.13-3.473-1.838-3.342-3.814s1.838-3.473,3.814-3.342,3.473,1.838,3.342,3.814-1.838,3.473-3.814,3.342ZM80.709,88.072c-1.976-.13-3.473-1.838-3.342-3.814.13-1.976,1.838-3.473,3.814-3.342s3.473,1.838,3.342,3.814c-.13,1.976-1.838,3.473-3.814,3.342ZM98.164,94.325c-1.976-.13-3.473-1.838-3.342-3.814s1.838-3.473,3.814-3.342,3.473,1.838,3.342,3.814-1.838,3.473-3.814,3.342ZM20.69,49.727c-3.388-.223-5.953-3.151-5.73-6.539.223-3.388,3.151-5.953,6.539-5.73s5.953,3.151,5.73,6.539-3.151,5.953-6.539,5.73ZM155.859,46.384c-3.953-.261-6.946-3.676-6.685-7.629s3.676-6.946,7.629-6.685,6.946,3.676,6.685,7.629c-.261,3.953-3.676,6.946-7.629,6.685Z"/>
     </symbol>
-
   </defs>
 
-  <!-- Resting position guide dots -->
   <g id="rest-dots"></g>
-  <!-- Body bones (drawn first so head renders on top) -->
   <g id="bones-layer"></g>
-  <!-- Head on top -->
   <g id="head-layer"></g>
-
 </svg>
 
 <script>
-// ══════════════════════════════════════════════════════════════
-//  GEOMETRY
-// ══════════════════════════════════════════════════════════════
-
-// BODY BONE  (dots1.svg, 100.507 × 74.571)
 const B_VBW = 100.507, B_VBH = 74.571;
-const B_JA  = { x: 20.630, y: 29.199 };  // entry hole (top of chain)
-const B_JB  = { x: 80.274, y: 45.369 };  // exit hole  (bottom of chain)
-const B_NAT = Math.hypot(B_JB.x - B_JA.x, B_JB.y - B_JA.y); // 61.797
-const B_ANG = Math.atan2(B_JB.y - B_JA.y, B_JB.x - B_JA.x); // ~0.265 rad
+const B_JA  = { x: 20.630, y: 29.199 };
+const B_JB  = { x: 80.274, y: 45.369 };
+const B_NAT = Math.hypot(B_JB.x - B_JA.x, B_JB.y - B_JA.y);
+const B_ANG = Math.atan2(B_JB.y - B_JA.y, B_JB.x - B_JA.x);
 
-// HEAD  (head.svg, 383.846 × 97.92)
-// JA = neck hole — THIS is what sits at the cursor / joints[0]
-// JB = beak — the head points FROM JA TOWARD JB
-// The head is oriented so the BEAK points toward cursor movement direction
 const H_VBW = 383.846, H_VBH = 97.92;
-const H_JA  = { x: 20.528,  y: 44.334 }; // neck centre (precisely measured)
-const H_JB  = { x: 156.237, y: 40.658 }; // beak centre (precisely measured)
-const H_NAT = Math.hypot(H_JB.x - H_JA.x, H_JB.y - H_JA.y); // 135.758
-const H_ANG = Math.atan2(H_JB.y - H_JA.y, H_JB.x - H_JA.x); // ~-0.027 rad
+const H_JA  = { x: 20.528,  y: 44.334 };
+const H_JB  = { x: 156.237, y: 40.658 };
+const H_NAT = Math.hypot(H_JB.x - H_JA.x, H_JB.y - H_JA.y);
+const H_ANG = Math.atan2(H_JB.y - H_JA.y, H_JB.x - H_JA.x);
 
-// RESTING JOINT POSITIONS from compositiondots.svg (1920×1080 space)
-// joints[0] = where head's JA (neck) sits at rest
-// joints[1..11] = body bone joints
 const REST = [
   { x:1055.24, y:230.86 },
   { x: 995.60, y:214.69 },
@@ -110,36 +86,14 @@ const REST = [
   { x: 576.06, y:593.86 },
 ];
 
-// Per-segment lengths from the composition (each bone has its own)
 const SEG_LENS = [61.79,61.42,73.55,71.31,59.56,64.53,59.48,61.71,62.18,60.72,73.71];
-
-const NUM_BONES  = 11;
-const NUM_JOINTS = 12; // joints[0] = head anchor, joints[1..11] = bone chain
-const HOLE_R     = 4.92; // joint hole radius in bone viewBox units
+const NUM_BONES = 11, NUM_JOINTS = 12;
+const HOLE_R = 4.92;
 const SVG_W = 1920, SVG_H = 1080;
 
-// ══════════════════════════════════════════════════════════════
-//  PIECE COLOURS — edit these to change each piece
-// ══════════════════════════════════════════════════════════════
-//
-//  COLOURS[0]  = head (the cursor piece)
-//  COLOURS[1]  = bone 1  (first body segment, closest to head)
-//  COLOURS[2]  = bone 2
-//  COLOURS[3]  = bone 3
-//  COLOURS[4]  = bone 4
-//  COLOURS[5]  = bone 5
-//  COLOURS[6]  = bone 6
-//  COLOURS[7]  = bone 7
-//  COLOURS[8]  = bone 8
-//  COLOURS[9]  = bone 9
-//  COLOURS[10] = bone 10
-//  COLOURS[11] = bone 11 (last body segment, furthest from head)
-//
-//  OPACITY[i]  = opacity for each piece (0.0 – 1.0)
-//  DRAW_COLOR  = colour of the drawn lines
-//  DRAW_OPACITY = opacity of drawn lines
-// ══════════════════════════════════════════════════════════════
-
+// ── PIECE COLOURS ─────────────────────────────────────────────
+// Edit hex values to change each piece individually.
+// COLOURS[0] = head, COLOURS[1–11] = body bones front to back.
 const COLOURS = [
   '#1ca06a', // 0  head
   '#1ca06a', // 1  bone 1
@@ -154,28 +108,11 @@ const COLOURS = [
   '#1ca06a', // 10 bone 10
   '#1ca06a', // 11 bone 11
 ];
+const OPACITY = [0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8];
+const DRAW_COLOR   = '#1ca06a';
+const DRAW_OPACITY = 0.8;
 
-const OPACITY = [
-  0.8, // 0  head
-  0.8, // 1  bone 1
-  0.8, // 2  bone 2
-  0.8, // 3  bone 3
-  0.8, // 4  bone 4
-  0.8, // 5  bone 5
-  0.8, // 6  bone 6
-  0.8, // 7  bone 7
-  0.8, // 8  bone 8
-  0.8, // 9  bone 9
-  0.8, // 10 bone 10
-  0.8, // 11 bone 11
-];
-
-const DRAW_COLOR   = '#1ca06a'; // colour of drawn lines
-const DRAW_OPACITY = 0.8;       // opacity of drawn lines
-
-// ══════════════════════════════════════════════════════════════
-//  SETUP
-// ══════════════════════════════════════════════════════════════
+// ── SETUP ─────────────────────────────────────────────────────
 const stage      = document.getElementById('stage');
 const bonesLayer = document.getElementById('bones-layer');
 const headLayer  = document.getElementById('head-layer');
@@ -185,7 +122,6 @@ const dctx       = drawCanvas.getContext('2d');
 
 let SX = 1, SY = 1;
 const S = () => Math.min(SX, SY);
-
 function setScale() { SX = innerWidth / SVG_W; SY = innerHeight / SVG_H; }
 function toScreen(p) { return { x: p.x * SX, y: p.y * SY }; }
 
@@ -199,41 +135,24 @@ function resize() {
   buildRestDots();
 }
 
-// ══════════════════════════════════════════════════════════════
-//  REST DOTS
-// ══════════════════════════════════════════════════════════════
 function buildRestDots() {
   restDotsG.innerHTML = '';
   const r = HOLE_R * S();
   REST.forEach(p => {
     const sp = toScreen(p);
     const c  = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    c.setAttribute('cx',      sp.x);
-    c.setAttribute('cy',      sp.y);
-    c.setAttribute('r',       r);
-    c.setAttribute('fill',    COLOURS[0]);
+    c.setAttribute('cx', sp.x);
+    c.setAttribute('cy', sp.y);
+    c.setAttribute('r',  r);
+    c.setAttribute('fill', COLOURS[0]);
     c.setAttribute('opacity', '0.18');
     restDotsG.appendChild(c);
   });
 }
 
-// ══════════════════════════════════════════════════════════════
-//  JOINTS  —  joints[0] = cursor (head neck pin point)
-//             joints[1..11] = body bone chain
-// ══════════════════════════════════════════════════════════════
 let joints = [];
+function initJoints() { setScale(); joints = REST.map(toScreen); }
 
-function initJoints() {
-  setScale();
-  joints = REST.map(toScreen);
-}
-
-// ══════════════════════════════════════════════════════════════
-//  MOUSE + SMOOTH
-//  cursor = eye/beak (H_JB) — the drawing point
-//  joints[0] = neck (H_JA) — trails behind cursor at head distance
-//  joints[1..11] = body bone chain, trailing behind neck
-// ══════════════════════════════════════════════════════════════
 let mouse  = { x: innerWidth * 0.55, y: innerHeight * 0.21 };
 let smooth = { ...mouse };
 
@@ -243,24 +162,14 @@ window.addEventListener('mousemove', e => {
   if (isDrawing) currentStroke.push({ x: e.clientX, y: e.clientY });
 });
 
-// ══════════════════════════════════════════════════════════════
-//  IK SOLVER
-//  eyePos = cursor = where JB (eye) sits
-//  joints[0] = neck: drags behind eye at headScreenDist
-//  joints[i] trails joints[i-1] at per-segment distances
-// ══════════════════════════════════════════════════════════════
 function solve(eyePos) {
   const headPPU        = (SEG_LENS[0] * S()) / B_NAT;
   const headScreenDist = H_NAT * headPPU;
-
-  // Neck trails behind the eye
   const dx0 = joints[0].x - eyePos.x;
   const dy0 = joints[0].y - eyePos.y;
   const d0  = Math.hypot(dx0, dy0) || 0.001;
   joints[0].x = eyePos.x + (dx0 / d0) * headScreenDist;
   joints[0].y = eyePos.y + (dy0 / d0) * headScreenDist;
-
-  // Body bones trail behind neck
   for (let i = 1; i < NUM_JOINTS; i++) {
     const sl = SEG_LENS[i - 1] * S();
     const dx = joints[i].x - joints[i-1].x;
@@ -271,31 +180,17 @@ function solve(eyePos) {
   }
 }
 
-// ══════════════════════════════════════════════════════════════
-//  PLACE PIECE
-//  Positions a <use> element so:
-//    pieceJA → worldA  (pin point)
-//    pieceJB → worldB  (direction point)
-//
-//  Transform: translate(tx,ty) rotate(deg, jaLX, jaLY) scale(ppu)
-//  Applied right-to-left in SVG:
-//    1. scale(ppu)           — viewBox units → screen pixels
-//    2. rotate around jaLX,jaLY — spin piece so JA→JB aligns with worldA→worldB
-//    3. translate            — move jaL to worldA
-// ══════════════════════════════════════════════════════════════
 function placePiece(el, worldA, worldB, vbW, vbH, pJA, pJB) {
   const natDist  = Math.hypot(pJB.x - pJA.x, pJB.y - pJA.y);
   const natAngle = Math.atan2(pJB.y - pJA.y, pJB.x - pJA.x);
   const scrDist  = Math.hypot(worldB.x - worldA.x, worldB.y - worldA.y) || 0.001;
   const scrAngle = Math.atan2(worldB.y - worldA.y, worldB.x - worldA.x);
-
-  const ppu  = scrDist / natDist;              // pixels per viewBox unit
-  const rot  = scrAngle - natAngle;            // rotation needed
-  const jaLX = pJA.x * ppu;                   // JA in scaled space
+  const ppu  = scrDist / natDist;
+  const rot  = scrAngle - natAngle;
+  const jaLX = pJA.x * ppu;
   const jaLY = pJA.y * ppu;
-  const tx   = worldA.x - jaLX;               // translate so JA → worldA
+  const tx   = worldA.x - jaLX;
   const ty   = worldA.y - jaLY;
-
   el.setAttribute('x', 0);
   el.setAttribute('y', 0);
   el.setAttribute('width',  vbW);
@@ -305,23 +200,12 @@ function placePiece(el, worldA, worldB, vbW, vbH, pJA, pJB) {
   );
 }
 
-// ══════════════════════════════════════════════════════════════
-//  BUILD ELEMENTS
-// ══════════════════════════════════════════════════════════════
-// Each bone gets its own <g> wrapper so colour + opacity apply independently
-// via a <path> clone inside — we use CSS filter approach: just set fill per use
-// via a per-piece <g> with its own fill override using a colored <rect> clip trick.
-// Simplest approach: give each <use> its own wrapper <g> with a color filter.
-// Actually the cleanest SVG way: each piece gets its own symbol instance with fill set
-// via currentColor on the <use> parent <g>.
-
 const boneEls = Array.from({ length: NUM_BONES }, (_, i) => {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('opacity', OPACITY[i + 1]); // COLOURS[0]=head, bones start at 1
-  g.style.color = COLOURS[i + 1]; // currentColor propagates into symbol path
+  g.setAttribute('opacity', OPACITY[i + 1]);
+  g.style.color = COLOURS[i + 1];
   const u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
   u.setAttribute('href', '#bone-shape');
-  
   g.appendChild(u);
   bonesLayer.appendChild(g);
   return { g, u };
@@ -335,34 +219,14 @@ headEl.setAttribute('href', '#head-shape');
 headG.appendChild(headEl);
 headLayer.appendChild(headG);
 
-// ══════════════════════════════════════════════════════════════
-//  UPDATE EACH FRAME
-// ══════════════════════════════════════════════════════════════
 function update() {
-  // ── Body bones ──
-  // bone[i]: JA pins to joints[i], JB pins to joints[i+1]
   for (let i = 0; i < NUM_BONES; i++) {
-    placePiece(
-      boneEls[i].u,
-      joints[i], joints[i + 1],
-      B_VBW, B_VBH, B_JA, B_JB
-    );
+    placePiece(boneEls[i].u, joints[i], joints[i + 1], B_VBW, B_VBH, B_JA, B_JB);
   }
-
-  // ── Head ──
-  // JA (neck) = joints[0], JB (eye) = smooth cursor
-  // placePiece: worldA=neck(joints[0]), worldB=eye(smooth)
-  // so JA pins to joints[0] and JB points at cursor
-  placePiece(
-    headEl,
-    joints[0], smooth,
-    H_VBW, H_VBH, H_JA, H_JB
-  );
+  placePiece(headEl, joints[0], smooth, H_VBW, H_VBH, H_JA, H_JB);
 }
 
-// ══════════════════════════════════════════════════════════════
-//  DRAWING
-// ══════════════════════════════════════════════════════════════
+// ── DRAWING ───────────────────────────────────────────────────
 let isDrawing = false, isDrawingLocked = false, drawnStrokes = [], currentStroke = [];
 
 window.addEventListener('mousedown', e => {
@@ -383,14 +247,12 @@ document.getElementById('clear-btn').addEventListener('click', () => {
 
 function renderDrawing() {
   dctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-  const bw  = HOLE_R * S() * 2;
-
-  const allStrokes = [
+  const bw = HOLE_R * S() * 2;
+  const all = [
     ...drawnStrokes,
     ...(currentStroke.length > 1 ? [{ pts: currentStroke, color: DRAW_COLOR, opacity: DRAW_OPACITY }] : [])
   ];
-
-  allStrokes.forEach(({ pts, color = DRAW_COLOR, opacity = DRAW_OPACITY }) => {
+  all.forEach(({ pts, color = DRAW_COLOR, opacity = DRAW_OPACITY }) => {
     if (pts.length < 2) return;
     dctx.save();
     dctx.globalCompositeOperation = 'multiply';
@@ -410,57 +272,44 @@ function renderDrawing() {
   });
 }
 
-// ══════════════════════════════════════════════════════════════
-//  BOOT + LOOP
-// ══════════════════════════════════════════════════════════════
-resize();
-initJoints();
-window.addEventListener('resize', () => { resize(); initJoints(); });
-
-// ══════════════════════════════════════════════════════════════
-//  MODE SWITCHING — DRAW / WATCH
-// ══════════════════════════════════════════════════════════════
-let mode = 'draw'; // 'draw' | 'watch'
+// ── MODE SWITCHING ────────────────────────────────────────────
+let mode = 'draw';
 const bgVideo  = document.getElementById('bg-video');
 const drawBtn  = document.getElementById('draw-btn');
 const watchBtn = document.getElementById('watch-btn');
-const hint     = document.getElementById('hint');
+const hintEl   = document.getElementById('hint');
 
 function setMode(m) {
   mode = m;
-
   if (mode === 'draw') {
-    // Show drawing, hide video
     bgVideo.pause();
     bgVideo.style.opacity = '0';
     isDrawingLocked = false;
     drawBtn.classList.add('active');
     watchBtn.classList.remove('active');
-    hint.style.opacity = '1';
-    // Blend mode back to multiply for draw mode
-    document.getElementById('bones-layer').style.mixBlendMode = 'multiply';
-    document.getElementById('head-layer').style.mixBlendMode  = 'multiply';
-
+    hintEl.style.opacity = '1';
+    bonesLayer.style.mixBlendMode = 'multiply';
+    headLayer.style.mixBlendMode  = 'multiply';
   } else {
-    // Watch: play video, lock drawing, soften heron to soft-light
     bgVideo.play();
     bgVideo.style.opacity = '1';
     isDrawingLocked = true;
     watchBtn.classList.add('active');
     drawBtn.classList.remove('active');
-    hint.style.opacity = '0';
-    // Softer blend mode so heron doesn't dominate over video
-    document.getElementById('bones-layer').style.mixBlendMode = 'soft-light';
-    document.getElementById('head-layer').style.mixBlendMode  = 'soft-light';
+    hintEl.style.opacity = '0';
+    bonesLayer.style.mixBlendMode = 'soft-light';
+    headLayer.style.mixBlendMode  = 'soft-light';
   }
 }
 
 drawBtn.addEventListener('click',  () => setMode('draw'));
 watchBtn.addEventListener('click', () => setMode('watch'));
 
-// ══════════════════════════════════════════════════════════════
-//  MAIN LOOP
-// ══════════════════════════════════════════════════════════════
+// ── BOOT ──────────────────────────────────────────────────────
+resize();
+initJoints();
+window.addEventListener('resize', () => { resize(); initJoints(); });
+
 function loop() {
   smooth.x += (mouse.x - smooth.x) * 0.12;
   smooth.y += (mouse.y - smooth.y) * 0.12;
